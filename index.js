@@ -48,20 +48,41 @@ const ai = new GoogleGenAI({
 
 const inputEl = document.getElementById('input-el')
 const btn = document.getElementById('btn')
-btn.addEventListener('click', async() => {
-    const valuee = inputEl.value
-    const response = await ai.models.generateContent({
-        model: 'gemini-3.5-flash-lite',
+
+btn.addEventListener('click', async () => {
+    const greeting = inputEl.value.trim()
+    if (!greeting) return
+
+    try {
+        const response = await ai.models.generateContent({
+            model: 'gemini-3.5-flash-lite',
             contents: [
-        {
-            role: 'user',
-            parts: [{ text: `${valuee}` }]
-        },
-    ],
-    config:{
-        systemInstruction: 'you are a heealpful assistant that explains things in a language so that a 10 yar old can understand'
+                {
+                    role: 'user',
+                    parts: [{
+                        text: `${greeting}
+                        ###
+                        Good evening kind Sir. I do hope you are having the most tremendous day and looking forward to an evening of indulgence in our most delightful of restaurants.
+                        ###
+
+                        ###
+                        Good morning Madam. I do hope you have the most fabulous stay with us here at our hotel. Please let me know how I can be of assistance.
+                        ###
+
+                        ###
+                        Good day ladies and gentlemen. And isn't it a glorious day? I do hope you have a splendid day enjoying our hospitality.
+                        ###`
+                    }]
+                }
+            ],
+            config: {
+                systemInstruction: 'You are a robotic doorman for an expensive hotel. When a customer greets you, respond to them politely. Use examples provided between ### to set the style and tone of your response.'
+            }
+        })
+
+        console.log(response.text)
+    } catch (error) {
+        console.error(error)
     }
-    })
-    console.log(response.text)
 })
 
