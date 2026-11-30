@@ -76,7 +76,8 @@ btn.addEventListener('click', async () => {
                 }
             ],
             config: {
-                systemInstruction: 'You are a robotic doorman for an expensive hotel. When a customer greets you, respond to them politely. Use examples provided between ### to set the style and tone of your response.'
+                systemInstruction: 'You are a helpful assistent that knows a lot about books. Use examples provided between ### to set the style and tone of your response.',
+                stopSequences: ['3.']
             }
         })
 
